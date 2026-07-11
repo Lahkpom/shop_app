@@ -1,4 +1,13 @@
-package shop_app;
+package com.shop_app;
+
+import java.util.Arrays;
+import io.helidon.webserver.Routing;
+import io.helidon.webserver.ServerConfiguration;
+import io.helidon.webserver.WebServer;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+//import java.util.logging.Level;
+//import java.util.logging.Logger;
 
 public class Main {
     public static void main(String[] args) throws Exception {
@@ -20,6 +29,20 @@ public class Main {
         Clothing item4 = new Clothing("Blue T-Shirt"    , 10.5  , "S");
 
         Clothing[] items = {item1, item2, item3, item4};
+
+        try {
+            Itemlist list = new Itemlist(items);
+
+            Routing routing = Routing.builder().get("/items", list).build();
+
+            ServerConfiguration config = ServerConfiguration.builder().bindAddress(InetAddress.getLocalHost()).port(8888).build();
+
+            WebServer ws = WebServer.create(config, routing);
+
+            ws.start();
+        } catch (UnknownHostException ex) {
+            ex.printStackTrace();
+        }
 
         print(SHARPS);
 
@@ -79,6 +102,14 @@ public class Main {
 
         if (count > 0) print("Count tiene valor, recién acá haría las cuentas para evitar la execption");
         if (count < 0) print("Acá tendría una exception para manejar");
+
+        print(SHARPS);
+
+        Arrays.sort(c1.getItems());
+
+        for (Clothing item: c1.getItems()) {
+            System.out.println(item);
+        }
     }
 
     public static void print (String msg) {

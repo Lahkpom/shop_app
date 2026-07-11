@@ -1,4 +1,4 @@
-package shop_app;
+package com.shop_app;
 
 public class Customer {
     private String name;

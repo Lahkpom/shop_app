@@ -1,6 +1,6 @@
-package shop_app;
+package com.shop_app;
 
-public class Clothing {
+public class Clothing implements Comparable<Clothing>{
     public static final double MIN_PRICE   = 10;
     public static final double TAX_RATE    = .2;
 
@@ -22,6 +22,11 @@ public class Clothing {
     @Override
     public String toString () {
         return "Item: " + this.getDescription() + ", $" + this.getPrice() + ", size: " + this.getSize();
+    }
+
+    @Override
+    public int compareTo (Clothing obj) {
+        return this.description.compareTo(obj.description);
     }
 
     public void setDescription (String description) {
